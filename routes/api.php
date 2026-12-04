@@ -36,4 +36,7 @@ Route::middleware('jwt')->group(function () {
         Route::patch('/estado/{id}', 'cambiarEstado')->whereNumber('id');
         Route::delete('/delete/{id}', 'destroy')->whereNumber('id');
     });
+
+    Route::get('/canciones/obtener-duracion/{orden}', [CancionController::class, 'porDuracion'])
+        ->whereIn('orden', ['asc', 'desc']);
 });

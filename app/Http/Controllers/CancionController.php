@@ -101,6 +101,16 @@ class CancionController extends Controller
         return response()->json(['mensaje' => 'Canción eliminada correctamente.']);
     }
 
+    public function porDuracion(string $orden): JsonResponse
+    {
+        $canciones = Cancion::with('cantante')->orderBy('duracion', $orden)->get();
+
+        return response()->json([
+            'orden' => $orden,
+            'data' => $canciones,
+        ]);
+    }
+
     private function noEncontrada(): JsonResponse
     {
         return response()->json(['mensaje' => 'Canción no encontrada.'], 404);
