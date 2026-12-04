@@ -44,7 +44,6 @@ class CancionController extends Controller
         ], 201);
     }
 
-    // PUT exige todos los campos, PATCH solo los que se quieran cambiar
     public function update(Request $request, int $id): JsonResponse
     {
         $cancion = Cancion::find($id);
