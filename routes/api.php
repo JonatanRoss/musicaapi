@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CancionController;
 use App\Http\Controllers\CantanteController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,5 +25,15 @@ Route::middleware('jwt')->group(function () {
         Route::patch('/estado/{id}', 'cambiarEstado')->whereNumber('id');
         Route::delete('/delete/{id}', 'destroy')->whereNumber('id');
         Route::get('/{id}/canciones', 'canciones')->whereNumber('id');
+    });
+
+    Route::prefix('cancion')->controller(CancionController::class)->group(function () {
+        Route::get('/index', 'index');
+        Route::get('/show/{id}', 'show')->whereNumber('id');
+        Route::post('/create', 'store');
+        Route::put('/update/{id}', 'update')->whereNumber('id');
+        Route::patch('/update/{id}', 'update')->whereNumber('id');
+        Route::patch('/estado/{id}', 'cambiarEstado')->whereNumber('id');
+        Route::delete('/delete/{id}', 'destroy')->whereNumber('id');
     });
 });
