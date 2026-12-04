@@ -1,0 +1,744 @@
+{
+    "info": {
+        "name": "Música API (JWT)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": "CRUD de cantantes y canciones. Primero ejecuta Registro o Login: el token se guarda solo en la variable {{token}}."
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000/api"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Registro",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/registro",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "registro"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"Ana López\",\n  \"email\": \"ana@correo.com\",\n  \"password\": \"secreto123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "if (pm.response.code === 200 || pm.response.code === 201) {",
+                                    "    pm.collectionVariables.set('token', pm.response.json().token.access_token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"prueba@correo.com\",\n  \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "if (pm.response.code === 200 || pm.response.code === 201) {",
+                                    "    pm.collectionVariables.set('token', pm.response.json().token.access_token);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Perfil",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/perfil",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "perfil"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/auth/logout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "logout"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Canciones despues del logout (debe dar 401)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/index",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "index"
+                            ]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('Con el token cerrado las rutas de canciones responden 401', function () {",
+                                    "    pm.response.to.have.status(401);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cantante",
+            "item": [
+                {
+                    "name": "Listar cantantes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/index",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "index"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Listar cantantes activos",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/index?activo=1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "index"
+                            ],
+                            "query": [
+                                {
+                                    "key": "activo",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Ver cantante",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/show/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "show",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Crear cantante",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/create",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "create"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre_artistico\": \"Juanes\",\n  \"fecha_nacimiento\": \"1972-08-09\",\n  \"activo\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar cantante (PUT, todos los campos)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/update/4",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "update",
+                                "4"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre_artistico\": \"Juanes\",\n  \"fecha_nacimiento\": \"1972-08-09\",\n  \"activo\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar cantante (PATCH, parcial)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/update/4",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "update",
+                                "4"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre_artistico\": \"Juanes (Colombia)\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Activar / desactivar cantante",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/estado/4",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "estado",
+                                "4"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"activo\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Canciones de un cantante",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/1/canciones",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "1",
+                                "canciones"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Eliminar cantante",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cantante/delete/4",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cantante",
+                                "delete",
+                                "4"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Cancion",
+            "item": [
+                {
+                    "name": "Listar canciones",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/index",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "index"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Ver canción",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/show/1",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "show",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Crear canción",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/create",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "create"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"La Camisa Negra\",\n  \"cantante_id\": 4,\n  \"duracion\": 216,\n  \"activo\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar canción (PUT, todos los campos)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/update/7",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "update",
+                                "7"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"nombre\": \"La Camisa Negra\",\n  \"cantante_id\": 4,\n  \"duracion\": 217,\n  \"activo\": true\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Actualizar canción (PATCH, parcial)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/update/7",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "update",
+                                "7"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"duracion\": 220\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Activar / desactivar canción",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/estado/7",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "estado",
+                                "7"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"activo\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Eliminar canción",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/cancion/delete/7",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "cancion",
+                                "delete",
+                                "7"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Canciones por duración (ascendente)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/canciones/obtener-duracion/asc",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "canciones",
+                                "obtener-duracion",
+                                "asc"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Canciones por duración (descendente)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/canciones/obtener-duracion/desc",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "canciones",
+                                "obtener-duracion",
+                                "desc"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
